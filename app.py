@@ -242,7 +242,14 @@ def add_files(new_files, replace=False):
 
         with st.spinner("Indexing project for AI-powered search..."):
 
-            result = index_project_files(candidate_files)
+            # For incremental uploads, embed only the newly added files.
+            # Full re-indexing is needed only when replacing the project.
+            files_to_index = candidate_files if replace else valid_new_files
+
+            result = index_project_files(
+                files_to_index,
+                clear_existing=replace
+            )
 
         if not isinstance(result, dict):
 
@@ -288,34 +295,41 @@ def add_files(new_files, replace=False):
 
         try:
 
-            if current_files:
+            # Incremental indexing never clears the existing collection,
+            # so the previous index does not need to be rebuilt on failure.
+            if replace:
 
-                with st.spinner(
-                    "Restoring the previous project index..."
-                ):
+                if current_files:
 
-                    rollback_result = index_project_files(current_files)
+                    with st.spinner(
+                        "Restoring the previous project index..."
+                    ):
 
-                if (
-                    isinstance(rollback_result, dict)
-                    and rollback_result.get("status")
-                    == "Project indexed successfully!"
-                ):
+                        rollback_result = index_project_files(
+                            current_files,
+                            clear_existing=True
+                        )
 
-                    st.warning(
-                        "The previous project and its search index were restored."
-                    )
+                    if (
+                        isinstance(rollback_result, dict)
+                        and rollback_result.get("status")
+                        == "Project indexed successfully!"
+                    ):
+
+                        st.warning(
+                            "The previous project and its search index were restored."
+                        )
+
+                    else:
+
+                        st.error(
+                            "The previous project is loaded, "
+                            "but its search index could not be restored."
+                        )
 
                 else:
 
-                    st.error(
-                        "The previous project is loaded, "
-                        "but its search index could not be restored."
-                    )
-
-            else:
-
-                clear_vector_store()
+                    clear_vector_store()
 
         except Exception as rollback_error:
 
