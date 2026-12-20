@@ -23,14 +23,20 @@ def initialize_vector_store():
 
     DB_PATH.mkdir(parents=True, exist_ok=True)
 
-    client = chromadb.PersistentClient(
-        path=str(DB_PATH)
-    )
+    # Reuse existing persistent client.
+    if client is None:
 
-    collection = client.get_or_create_collection(
-        name=COLLECTION_NAME,
-        metadata={"hnsw:space": "cosine"}
-    )
+        client = chromadb.PersistentClient(
+            path=str(DB_PATH)
+        )
+
+    # Reuse existing collection.
+    if collection is None:
+
+        collection = client.get_or_create_collection(
+            name=COLLECTION_NAME,
+            metadata={"hnsw:space": "cosine"}
+        )
 
     return collection
 
@@ -59,7 +65,6 @@ def add_chunks(embedded_chunks):
         if not chunk.get("content") or not chunk.get("embedding"):
             continue
 
-        # Generate a unique string ID
         chunk_id = str(chunk["chunk_id"])
         file_name = str(chunk.get("file_name", "unknown"))
 

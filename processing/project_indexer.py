@@ -23,8 +23,7 @@ def index_project_files(project_files, clear_existing=True):
     """
     Process project files, generate embeddings and store vectors.
 
-    Supports source code and document files.
-    Uses original binary content for document parsing.
+    Reuses previously parsed documents to avoid duplicate extraction.
     """
 
     if not project_files:
@@ -58,7 +57,6 @@ def index_project_files(project_files, clear_existing=True):
 
         content = file_data.get("content", "")
         raw_content = file_data.get("raw_content")
-
         extension = Path(file_name).suffix.lower()
 
         try:
@@ -86,20 +84,31 @@ def index_project_files(project_files, clear_existing=True):
 
             elif extension in DOCUMENT_EXTENSIONS:
 
-                # Prefer original bytes whenever available.
-                if raw_content is not None:
-                    document_content = raw_content
-
-                elif isinstance(content, bytes):
-                    document_content = content
-
-                else:
-                    document_content = content.encode("utf-8")
-
-                parsed_document = parse_document(
-                    file_name,
-                    document_content
+                parsed_document = file_data.get(
+                    "parsed_document"
                 )
+
+                # Reuse cached parsing when available.
+                if parsed_document is None:
+
+                    if raw_content is not None:
+                        document_content = raw_content
+
+                    elif isinstance(content, bytes):
+                        document_content = content
+
+                    else:
+                        document_content = content.encode("utf-8")
+
+                    parsed_document = parse_document(
+                        file_name,
+                        document_content
+                    )
+
+                if not isinstance(parsed_document, dict):
+                    raise ValueError(
+                        "Invalid parsed document."
+                    )
 
                 if "error" in parsed_document:
                     raise ValueError(
@@ -118,6 +127,7 @@ def index_project_files(project_files, clear_existing=True):
             if chunks:
                 all_chunks.extend(chunks)
                 processed_files += 1
+
             else:
                 skipped_files += 1
                 errors.append(
@@ -125,6 +135,7 @@ def index_project_files(project_files, clear_existing=True):
                 )
 
         except Exception as error:
+
             skipped_files += 1
             errors.append(
                 f"{file_name}: {str(error)}"

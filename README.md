@@ -1,119 +1,85 @@
-# 🔍 DevTrace AI
+# DevTrace AI
 ### Intelligent Multi-Language Codebase Understanding
 
-**DevTrace AI** is a Generative AI-powered codebase understanding application designed to help developers explore, analyze, and understand software projects using Retrieval-Augmented Generation (RAG).
+**DevTrace AI** is a Generative AI-powered application that helps developers understand, explore, and analyze software projects using Retrieval-Augmented Generation (RAG).
 
-It combines code ingestion, semantic search, vector embeddings, dependency analysis, and a locally running Large Language Model to provide context-aware assistance for uploaded codebases.
+It combines semantic code retrieval, vector embeddings, code analysis, dependency detection, and a locally hosted Large Language Model to provide context-aware assistance.
 
----
+## Key Features
 
-## 🚀 Features
+### 1. Project Upload
+- Individual file upload
+- Multiple file upload
+- Folder upload
+- ZIP project upload
 
-### 📊 Dashboard
-- View project information and analysis summaries.
-- Explore indexed project statistics.
-- Get an overview of uploaded codebase content.
-
-### 📁 Project Upload
-- Upload individual files.
-- Upload multiple files.
-- Upload complete project folders.
-- Upload ZIP archives.
-
-### 🔎 Project Explorer
-- Explore uploaded project files.
+### 2. Project Explorer
+- Browse uploaded project files.
 - Identify file types and programming languages.
-- View code metrics and quality information.
+- View code structure and file contents.
 
-### 🕸️ Dependency Analysis
-- Analyze relationships between project files.
-- Visualize dependencies.
-- Explore potential change impacts.
+### 3. Code Analysis
+- Function, class, method, and import extraction.
+- Code metrics analysis.
+- Code quality analysis.
 
-### 🤖 AI Code Assistant
-- Ask natural-language questions about uploaded code.
-- Retrieve relevant code context through semantic search.
-- Generate context-aware responses using RAG.
-- Use a locally hosted LLM through Ollama.
+### 4. Dependency Analysis
+- Identify relationships between project files.
+- Explore dependencies and dependents.
+- Visualize project relationships.
 
----
+### 5. Change Impact Analysis
+- Identify files potentially affected by code modifications.
+- Display direct dependencies and dependents.
+- Generate testing suggestions.
 
-## 🏗️ System Architecture
+### 6. AI Code Assistant
+- Ask natural-language questions about uploaded projects.
+- Retrieve relevant code using semantic search.
+- Generate context-aware answers using RAG.
+- Run the language model locally through Ollama.
 
-DevTrace AI follows a Retrieval-Augmented Generation architecture.
+## System Architecture
 
-1. **Project Ingestion:** Accepts source files, folders, and ZIP archives.
-2. **File Classification:** Identifies supported file types and programming languages.
-3. **Code Processing:** Parses files, extracts information, and creates meaningful chunks.
-4. **Embedding Generation:** Converts code chunks into numerical vector representations.
+DevTrace AI follows a Retrieval-Augmented Generation workflow:
+
+1. **Project Ingestion:** Accepts uploaded files, folders, and ZIP archives.
+2. **File Classification:** Identifies file types and programming languages.
+3. **Code Processing:** Parses project files and generates meaningful chunks.
+4. **Embedding Generation:** Converts chunks into vector representations.
 5. **Vector Storage:** Stores embeddings in ChromaDB.
-6. **Semantic Retrieval:** Retrieves relevant code chunks based on user queries.
-7. **LLM Generation:** Uses Ollama to generate responses grounded in retrieved project context.
+6. **Semantic Retrieval:** Retrieves relevant project content for user queries.
+7. **Response Generation:** Uses Ollama and Qwen 2.5:3B to generate context-aware responses using retrieved information.
 
----
+## Technology Stack
 
-## 🛠️ Technology Stack
-
-| Category | Technologies |
+| Category | Technology |
 |---|---|
 | Programming Language | Python |
 | Frontend | Streamlit |
 | Data Processing | Pandas, NumPy |
-| Code Intelligence | Python AST, Code Parsing |
-| Embeddings | Sentence Transformers |
+| Code Analysis | Python AST, Tree-sitter |
 | Embedding Model | all-MiniLM-L6-v2 |
+| Embedding Framework | Sentence Transformers |
 | Vector Database | ChromaDB |
-| Generative AI | Ollama |
-| Local LLM | Qwen 2.5:3B |
-| Dependency Visualization | Graph Analysis |
+| Generative AI Runtime | Ollama |
+| Language Model | Qwen 2.5:3B |
+| Dependency Analysis | NetworkX |
+| Visualization | PyVis |
 | Testing | Pytest |
 
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
 DevTrace-AI/
-│
 ├── app.py
-│
 ├── graph/
-│   ├── change_impact_analyzer.py
-│   ├── dependency_analyzer.py
-│   └── graph_visualizer.py
-│
 ├── ingestion/
-│   ├── file_classifier.py
-│   ├── file_loader.py
-│   ├── folder_loader.py
-│   └── zip_loader.py
-│
 ├── intelligence/
-│   ├── code_assistant.py
-│   ├── impact_analyzer.py
-│   ├── llm_generator.py
-│   ├── rag_engine.py
-│   └── rag_pipeline.py
-│
 ├── processing/
-│   ├── code_chunker.py
-│   ├── code_metrics.py
-│   ├── code_parser.py
-│   ├── code_quality.py
-│   ├── document_chunker.py
-│   ├── document_parser.py
-│   ├── embedding_generator.py
-│   ├── language_detector.py
-│   └── project_indexer.py
-│
 ├── retrieval/
-│   ├── retrieval.py
-│   ├── retriever.py
-│   ├── semantic_search.py
-│   └── vector_store.py
-│
 ├── tests/
-│
+├── workspace/
 ├── requirements.txt
 ├── PROJECT_OVERVIEW.md
 ├── .env.example
@@ -121,49 +87,40 @@ DevTrace-AI/
 └── README.md
 ```
 
----
-
-## ⚙️ Installation and Setup
+## Installation and Setup
 
 ### Prerequisites
-
 - Python 3.10 or later
 - Git
 - Ollama
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/lakshmilikhithaMaridi/DevTrace-AI.git
-```
-
-```bash
 cd DevTrace-AI
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it on Windows:
+Activate on Windows:
 
 ```powershell
 venv\Scripts\Activate.ps1
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 python -m pip install --upgrade pip
-```
-
-```bash
 pip install -r requirements.txt
 ```
 
-### 4. Set Up Ollama
+### 4. Configure Ollama
 
 Install Ollama and download the required model:
 
@@ -171,65 +128,49 @@ Install Ollama and download the required model:
 ollama pull qwen2.5:3b
 ```
 
-Make sure the Ollama service is running before using the AI Code Assistant.
+Ensure the Ollama service is running.
 
-### 5. Run the Application
+### 5. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-Open the local URL displayed in the terminal to access DevTrace AI.
+Open the local address displayed in the terminal.
 
----
+## Testing
 
-## 🧪 Testing
+DevTrace AI uses Pytest for automated testing.
 
-The project uses Pytest for automated testing.
-
-Run the complete test suite:
+Run:
 
 ```bash
 python -m pytest -v
 ```
 
-The project has successfully passed **73 automated tests** during development.
+**Latest verified result: 192 tests passed.**
 
----
+## Project Objectives
 
-## 🎯 Project Objectives
-
-- Simplify understanding of complex software codebases.
+- Simplify software codebase understanding.
 - Enable semantic exploration of source code.
 - Provide AI-powered code assistance.
-- Identify dependencies between project files.
-- Support change impact analysis.
-- Demonstrate the practical application of RAG and Generative AI.
+- Identify relationships between project files.
+- Analyze potential impacts of code modifications.
+- Demonstrate practical applications of RAG and Generative AI.
 
----
+## Future Enhancements
 
-## 🔮 Future Enhancements
-
-- Advanced code relationship analysis.
-- More comprehensive programming language support.
+- Expanded programming language support.
+- Advanced cross-language dependency analysis.
 - Improved code summarization.
-- Enhanced retrieval accuracy.
-- Additional software quality analysis capabilities.
+- Further retrieval accuracy and performance improvements.
 
----
-
-## 👩‍💻 Author
+## Author
 
 **Lakshmi Likhitha Maridi**
 
-B.Tech – Computer Science and Engineering (Artificial Intelligence & Machine Learning)
+B.Tech – Computer Science and Engineering
+Artificial Intelligence and Machine Learning
 
-GitHub: [lakshmilikhithaMaridi](https://github.com/lakshmilikhithaMaridi)
-
----
-
-## ⭐ Support
-
-If you find this project interesting, consider giving the repository a star!
-
-**DevTrace AI – Making Codebases Easier to Understand with Generative AI.**
+GitHub: lakshmilikhithaMaridi

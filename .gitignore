@@ -24,3 +24,10 @@ workspace/*
 # Test and temporary files
 .coverage
 htmlcov/
+
+# Additional generated files
+.venv/
+env/
+dist/
+build/
+*.log
