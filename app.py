@@ -19,7 +19,31 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stApp {
+    /* Blend Streamlit's native top toolbar into the application */
+    [data-testid="stHeader"] {
+        background: rgba(11, 18, 32, 0.96) !important;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    }
+    [data-testid="stToolbar"] {
+        background: transparent !important;
+    }
+    [data-testid="stAppDeployButton"] {
+        background: rgba(37, 99, 235, 0.16) !important;
+        color: #bfdbfe !important;
+        border: 1px solid rgba(96, 165, 250, 0.35) !important;
+        border-radius: 9px !important;
+        padding: 0.25rem 0.7rem !important;
+        margin-right: 0.35rem;
+    }
+    [data-testid="stAppDeployButton"]:hover {
+        background: rgba(37, 99, 235, 0.28) !important;
+        border-color: rgba(96, 165, 250, 0.7) !important;
+    }
+    [data-testid="stHeader"] [data-testid="stToolbar"] button {
+        color: #cbd5e1 !important;
+    }
+        .stApp {
         background: linear-gradient(135deg, #0b1220 0%, #101a2d 48%, #0b1220 100%);
         color: #e8eefc;
     }
