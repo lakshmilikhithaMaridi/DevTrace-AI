@@ -21,9 +21,19 @@ st.markdown(
     <style>
     /* Blend Streamlit's native top toolbar into the application */
     [data-testid="stHeader"] {
+        height: 2.65rem !important;
+        min-height: 2.65rem !important;
         background: rgba(11, 18, 32, 0.96) !important;
         border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    }
+    [data-testid="stHeader"] [data-testid="stToolbar"] {
+        height: 2.65rem !important;
+        min-height: 2.65rem !important;
+        align-items: center !important;
+    }
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 1.25rem !important;
     }
     [data-testid="stToolbar"] {
         background: transparent !important;
