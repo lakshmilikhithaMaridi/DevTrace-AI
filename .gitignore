@@ -1,0 +1,26 @@
+venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.DS_Store
+workspace/*
+!workspace/.gitkeep
+# Environment and secrets
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Databases and generated data
+*.sqlite3
+*.db
+
+# Model files
+*.pt
+*.pth
+*.onnx
+
+# Test and temporary files
+.coverage
+htmlcov/
