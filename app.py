@@ -13,6 +13,122 @@ st.set_page_config(
 
 
 # --------------------------------------------------
+# GLOBAL PROFESSIONAL UI
+# --------------------------------------------------
+
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background: linear-gradient(135deg, #0b1220 0%, #101a2d 48%, #0b1220 100%);
+        color: #e8eefc;
+    }
+    [data-testid="stSidebar"] {
+        background: #0a1020;
+        border-right: 1px solid rgba(148, 163, 184, .16);
+    }
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] label { color: #e2e8f0; }
+    .block-container { padding-top: 2rem; padding-bottom: 3rem; max-width: 1440px; }
+    h1, h2, h3 { letter-spacing: -0.035em; }
+    [data-testid="stMetric"] {
+        background: rgba(30, 41, 59, .72);
+        border: 1px solid rgba(148, 163, 184, .2);
+        border-radius: 16px;
+        padding: 16px 18px;
+    }
+    [data-testid="stMetricLabel"] { color: #a8b6cc; }
+    [data-testid="stMetricValue"] { color: #f8fafc; }
+    div.stButton > button {
+        border-radius: 10px;
+        border: 1px solid rgba(96, 165, 250, .45);
+        font-weight: 600;
+        transition: all .2s ease;
+    }
+    div.stButton > button:hover {
+        border-color: #60a5fa;
+        color: #bfdbfe;
+        transform: translateY(-1px);
+    }
+    div[data-testid="stExpander"] {
+        border: 1px solid rgba(148, 163, 184, .2);
+        border-radius: 12px;
+        background: rgba(15, 23, 42, .42);
+    }
+    .devtrace-hero {
+        padding: 2.2rem 2.4rem;
+        border-radius: 24px;
+        border: 1px solid rgba(96, 165, 250, .3);
+        background: radial-gradient(circle at 85% 15%, rgba(59,130,246,.24), transparent 32%),
+                    linear-gradient(120deg, rgba(30,41,59,.96), rgba(15,23,42,.92));
+        margin-bottom: 1.3rem;
+    }
+    .devtrace-kicker {
+        color: #93c5fd;
+        font-size: .78rem;
+        font-weight: 800;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        margin-bottom: .7rem;
+    }
+    .devtrace-title {
+        color: #f8fafc;
+        font-size: clamp(2.2rem, 5vw, 3.6rem);
+        line-height: 1.05;
+        font-weight: 850;
+        letter-spacing: -.055em;
+        margin: 0;
+    }
+    .devtrace-subtitle {
+        color: #cbd5e1;
+        font-size: 1.12rem;
+        line-height: 1.65;
+        max-width: 850px;
+        margin-top: 1rem;
+    }
+    .devtrace-pill {
+        display: inline-block;
+        padding: .38rem .75rem;
+        margin: .35rem .35rem 0 0;
+        border: 1px solid rgba(147,197,253,.32);
+        border-radius: 999px;
+        color: #dbeafe;
+        background: rgba(37,99,235,.13);
+        font-size: .82rem;
+        font-weight: 600;
+    }
+    .devtrace-card {
+        height: 100%;
+        min-height: 160px;
+        padding: 1.15rem 1.2rem;
+        border-radius: 16px;
+        border: 1px solid rgba(148,163,184,.2);
+        background: rgba(30,41,59,.58);
+    }
+    .devtrace-card h3 { color: #f1f5f9; font-size: 1.05rem; margin-bottom: .5rem; }
+    .devtrace-card p { color: #b9c7da; font-size: .92rem; line-height: 1.55; }
+    .devtrace-section-label {
+        color: #93c5fd;
+        font-size: .76rem;
+        letter-spacing: .14em;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: .35rem;
+    }
+    .devtrace-footer {
+        color: #94a3b8;
+        font-size: .82rem;
+        text-align: center;
+        padding: 1rem 0 .3rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# --------------------------------------------------
 # SESSION STATE
 # --------------------------------------------------
 
@@ -280,23 +396,83 @@ st.sidebar.caption("Powered by RAG Architecture")
 
 if page == "Dashboard":
 
-    st.title("🔍 DevTrace AI")
-
     st.markdown(
         """
-        ### Intelligent Codebase Understanding Platform
+        <section class="devtrace-hero">
+            <div class="devtrace-kicker">AI-powered developer productivity</div>
+            <h1 class="devtrace-title">DevTrace AI</h1>
+            <div class="devtrace-subtitle">
+                Understand any codebase faster. Explore project structure,
+                trace dependencies, inspect code quality, and ask grounded
+                questions about your code using Retrieval-Augmented Generation.
+            </div>
+            <div style="margin-top:1rem">
+                <span class="devtrace-pill">Multi-language analysis</span>
+                <span class="devtrace-pill">RAG-powered assistant</span>
+                <span class="devtrace-pill">Semantic code search</span>
+                <span class="devtrace-pill">Dependency intelligence</span>
+            </div>
+        </section>
+        """,
+        unsafe_allow_html=True
+    )
 
-        Upload your project files and explore their structure,
-        programming languages, documentation and configuration files.
-
-        DevTrace AI helps developers understand complex codebases
-        using AI-powered analysis.
+    st.markdown("### What is DevTrace AI?")
+    st.markdown(
+        """
+        DevTrace AI is an **Intelligent Multi-Language Codebase Understanding
+        Platform**. It ingests source files and project documentation, organizes
+        code into searchable chunks, creates semantic embeddings, and retrieves
+        relevant project context to support code exploration and question
+        answering. It is designed to help developers understand unfamiliar or
+        complex repositories without manually searching every file.
         """
     )
 
-    st.divider()
+    st.markdown("### Explore the platform")
+    feature_cols = st.columns(3)
+    feature_cards = [
+        ("01 · Project intelligence", "Upload individual files, multiple files, folders, or ZIP projects. Browse file categories, languages, and source content."),
+        ("02 · Code understanding", "Inspect functions, classes, imports, code metrics, and code-quality signals for supported source files."),
+        ("03 · Dependency insights", "Visualize internal file relationships and review direct dependencies, dependents, and potential change impact."),
+        ("04 · AI code assistant", "Ask questions about the indexed project. Answers use retrieved project context through the RAG pipeline."),
+        ("05 · Semantic retrieval", "Find conceptually relevant code chunks instead of relying only on exact keyword matches."),
+        ("06 · Developer workflow", "Use a single workspace to explore project structure, investigate code, and understand relationships.")
+    ]
+    for idx, (title, description) in enumerate(feature_cards):
+        with feature_cols[idx % 3]:
+            st.markdown(
+                f'<div class="devtrace-card"><h3>{title}</h3><p>{description}</p></div>',
+                unsafe_allow_html=True
+            )
 
-    display_project_summary()
+    st.markdown("")
+    st.markdown("### How it works")
+    flow_cols = st.columns(4)
+    flow = [
+        ("1. Ingest", "Load source code and project files."),
+        ("2. Process", "Classify, parse, and chunk content."),
+        ("3. Index", "Generate embeddings and store vectors."),
+        ("4. Explore", "Retrieve context, analyze, and ask questions.")
+    ]
+    for col, (title, description) in zip(flow_cols, flow):
+        with col:
+            st.markdown(
+                f'<div class="devtrace-card" style="min-height:125px"><h3>{title}</h3><p>{description}</p></div>',
+                unsafe_allow_html=True
+            )
+
+    st.divider()
+    st.markdown("### Your workspace")
+    if not st.session_state.project_files:
+        st.info("Your workspace is ready. Open **Upload Project** in the sidebar to add a codebase and begin exploring.")
+    else:
+        display_project_summary()
+
+    st.markdown(
+        '<div class="devtrace-footer">DevTrace AI · Intelligent Multi-Language Codebase Understanding · Generative AI / RAG</div>',
+        unsafe_allow_html=True
+    )
 
 
 # --------------------------------------------------
